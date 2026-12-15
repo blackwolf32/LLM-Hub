@@ -1,7 +1,7 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch: # Lets you click "Run workflow" manually in the Actions tab
+  workflow_dispatch:
   push:
     branches: [ main ]
 
@@ -13,14 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Create local.properties (unlocks local features)
         run: echo "DEBUG_PREMIUM=true" > android/local.properties
